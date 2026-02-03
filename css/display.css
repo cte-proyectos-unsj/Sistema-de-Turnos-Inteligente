@@ -1,0 +1,313 @@
+/* ====================================
+   DISPLAY MODE - PANTALLA DE ESPERA
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px;
+    color: white;
+    overflow: hidden;
+}
+
+.display-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====================================
+   RELOJ
+   ==================================== */
+.clock {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 48px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    letter-spacing: 3px;
+    animation: clockPulse 2s infinite;
+}
+
+@keyframes clockPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* ====================================
+   TURNO ACTUAL
+   ==================================== */
+.current-turno {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 100px;
+    border-radius: 40px;
+    text-align: center;
+    margin-bottom: 50px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: currentPulse 3s infinite ease-in-out;
+}
+
+@keyframes currentPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    50% { 
+        transform: scale(1.02);
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.current-turno h2 {
+    font-size: 42px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.turno-number {
+    font-size: 220px;
+    font-weight: 900;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    margin: 30px 0;
+    line-height: 1;
+    animation: numberGlow 2s infinite;
+}
+
+@keyframes numberGlow {
+    0%, 100% { 
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    50% { 
+        text-shadow: 0 10px 50px rgba(255, 255, 255, 0.6),
+                     0 0 80px rgba(255, 255, 255, 0.4);
+    }
+}
+
+.client-name {
+    font-size: 56px;
+    margin-top: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.service-info {
+    font-size: 32px;
+    margin-top: 25px;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+/* ====================================
+   PRÓXIMOS TURNOS
+   ==================================== */
+.next-turnos {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.next-turnos h3 {
+    font-size: 38px;
+    margin-bottom: 40px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.next-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.next-item {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    animation: itemFadeIn 0.5s ease;
+}
+
+@keyframes itemFadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.next-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.next-item .number {
+    font-size: 64px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.next-item .name {
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.next-item .time {
+    font-size: 20px;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+/* ====================================
+   EMPTY STATE
+   ==================================== */
+.empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    opacity: 0.7;
+}
+
+.empty-state .icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.empty-state p {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* ====================================
+   RESPONSIVE
+   ==================================== */
+@media (max-width: 1200px) {
+    .turno-number {
+        font-size: 180px;
+    }
+    
+    .client-name {
+        font-size: 48px;
+    }
+    
+    .service-info {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    
+    .clock {
+        font-size: 32px;
+        padding: 15px 25px;
+        top: 20px;
+        right: 20px;
+    }
+    
+    .current-turno {
+        padding: 60px 30px;
+    }
+    
+    .current-turno h2 {
+        font-size: 28px;
+    }
+    
+    .turno-number {
+        font-size: 120px;
+    }
+    
+    .client-name {
+        font-size: 32px;
+    }
+    
+    .service-info {
+        font-size: 20px;
+    }
+    
+    .next-turnos {
+        padding: 30px;
+    }
+    
+    .next-turnos h3 {
+        font-size: 28px;
+    }
+    
+    .next-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .next-item .number {
+        font-size: 48px;
+    }
+    
+    .next-item .name {
+        font-size: 20px;
+    }
+}
+
+/* ====================================
+   ANIMACIONES ADICIONALES
+   ==================================== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.next-item:nth-child(1) { animation-delay: 0.1s; }
+.next-item:nth-child(2) { animation-delay: 0.2s; }
+.next-item:nth-child(3) { animation-delay: 0.3s; }
+.next-item:nth-child(4) { animation-delay: 0.4s; }
+
+/* ====================================
+   FULLSCREEN MODE
+   ==================================== */
+body.fullscreen {
+    cursor: none;
+}
+
+body.fullscreen .clock {
+    font-size: 56px;
+}

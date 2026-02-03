@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla de Turnos - Display Mode</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <!-- Reloj en tiempo real -->
+    <div class="clock" id="clock"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="display-container">
+        <!-- Turno Actual -->
+        <div class="current-turno">
+            <h2>🎯 TURNO ACTUAL</h2>
+            <div class="turno-number" id="currentNumber">#--</div>
+            <div class="client-name" id="currentClient">En espera...</div>
+            <div class="service-info" id="currentService"></div>
+        </div>
+        
+        <!-- Próximos Turnos -->
+        <div class="next-turnos">
+            <h3>⏰ PRÓXIMOS TURNOS</h3>
+            <div class="next-list" id="nextList">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/display.js"></script>
+</body>
+</html>

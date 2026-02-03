@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Turnos Inteligente - Panel de Administración</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📅 Sistema de Turnos</h1>
+            <div class="nav-tabs">
+                <button class="nav-btn active" onclick="showView('dashboard')">Dashboard</button>
+                <button class="nav-btn" onclick="showView('calendar')">Calendario</button>
+                <button class="nav-btn" onclick="showView('turnos')">Turnos</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="view active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Turnos Hoy</h3>
+                        <div class="number" id="turnosHoy">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>En Espera</h3>
+                        <div class="number" id="turnosEspera">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completados</h3>
+                        <div class="number" id="turnosCompletados">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Próximo Turno</h3>
+                        <div class="number" id="proximoTurno">--:--</div>
+                    </div>
+                </div>
+
+                <!-- Quick Add Form -->
+                <div class="form-section">
+                    <h2>➕ Nuevo Turno Rápido</h2>
+                    <form id="quickAddForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="clientName">Nombre del Cliente</label>
+                                <input type="text" id="clientName" placeholder="Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Teléfono</label>
+                                <input type="tel" id="clientPhone" placeholder="+54 9 11 1234-5678">
+                            </div>
+                            <div class="form-group">
+                                <label for="serviceType">Servicio</label>
+                                <select id="serviceType" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="corte">Corte de Pelo</option>
+                                    <option value="barba">Arreglo de Barba</option>
+                                    <option value="completo">Corte + Barba</option>
+                                    <option value="tinte">Tinte</option>
+                                    <option value="peinado">Peinado</option>
+                                    <option value="tratamiento">Tratamiento Capilar</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Fecha y Hora</label>
+                                <input type="datetime-local" id="appointmentTime" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notas (opcional)</label>
+                            <textarea id="notes" rows="2" placeholder="Alguna observación especial..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Agregar Turno</button>
+                    </form>
+                </div>
+
+                <!-- Today's Appointments -->
+                <div>
+                    <h2 style="margin-bottom: 20px; color: var(--primary);">Turnos de Hoy</h2>
+                    <div class="turnos-list" id="todayAppointments">
+                        <!-- Se llena dinámicamente con JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar" class="view">
+                <div class="calendar-header">
+                    <h2 id="currentDate">Calendario de Turnos</h2>
+                    <div class="date-nav">
+                        <button onclick="changeDay(-1)">◀ Anterior</button>
+                        <button onclick="goToToday()">Hoy</button>
+                        <button onclick="changeDay(1)">Siguiente ▶</button>
+                    </div>
+                </div>
+                <div id="calendarGrid">
+                    <!-- Se llena dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- All Turnos List View -->
+            <div id="turnos" class="view">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: var(--primary);">Todos los Turnos</h2>
+                    <div>
+                        <select id="filterStatus" onchange="renderAllAppointments()">
+                            <option value="all">Todos los estados</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="completed">Completados</option>
+                            <option value="cancelled">Cancelados</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="turnos-list" id="allAppointments">
+                    <!-- Se llena dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Display Mode Button -->
+    <button class="display-mode-btn" onclick="openDisplayMode()" title="Abrir Modo Pantalla">
+        🖥️
+    </button>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
